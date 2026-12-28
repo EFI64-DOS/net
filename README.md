@@ -99,5 +99,10 @@ qemu-system-x86_64 -m 512 -nic none -drive file="$d/nvtest.img",format=raw,if=id
 The Intel, Realtek and NVIDIA forcedeth files in `src/` were adapted from
 [iPXE](https://github.com/ipxe/ipxe/tree/master/src/drivers/net).
 The supplied snapshot did not identify an upstream revision. Original
-copyright notices are preserved. This port uses GPL version 2 or later.
+copyright notices are preserved. These drivers use GPL version 2 or later.
+The public HAL and PCI headers use the [MIT License](LICENSE.MIT).
 See [LICENSE](LICENSE).
+
+## License
+
+Original EFI64-DOS contributions use [GPL-2.0-only OR GPL-3.0-or-later](LICENSE), subject to the exceptions listed there.

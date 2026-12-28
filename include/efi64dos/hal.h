@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 #pragma once
 /* Kernel drivers only. DMA assumes physically contiguous, identity-mapped
  * allocations and no IOMMU translation. Serialize PCI configuration cycles. */

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-or-later
 #pragma once
 #include "net.h"
 #include <errno.h>

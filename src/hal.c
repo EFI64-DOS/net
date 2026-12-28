@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-or-later
 #include "net_hal.h"
 
 #define NET_MAX_DEVICES 8
