@@ -7,6 +7,7 @@ typedef struct {
     const char *name;
     uint8_t mac[6];
     unsigned bdf, link, tx, rx, errors;
+    uint64_t received,sent;
 } NetInfo;
 
 /* Single caller, polled raw Ethernet. All buffers are copied. */

@@ -75,10 +75,12 @@ void netdev_rx(struct net_device *dev, struct io_buffer *buf) {
     }
     push(&dev->rx, buf);
     dev->info.rx++;
+    dev->info.received+=buf->len;
 }
 
 void netdev_tx_complete_next(struct net_device *dev) {
     if (dev->tx.head) {
+        dev->info.sent+=dev->tx.head->len;
         free(pop(&dev->tx));
         dev->info.tx++;
     }
