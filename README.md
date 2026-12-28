@@ -69,9 +69,33 @@ and firmware-assigned MMIO below 4 GiB. The Realtek driver takes its address
 from the station registers after reset. Cards requiring EEPROM provisioning
 are unsupported. The PCI ID tables cover more hardware than the QEMU tests.
 
+## NVIDIA nForce
+
+The forcedeth driver matches the NVIDIA nForce and MCP PCI IDs listed in
+[src/forcedeth.c](src/forcedeth.c). It uses 32-bit DMA, polled descriptor
+rings and a Clause 22 PHY. See the [iPXE MII definitions](https://dox.ipxe.org/mii_8h_source.html).
+Physical hardware validation is still needed. QEMU's e1000 and rtl8139 tests
+exercise the common HAL only.
+
+To run the software model from a configured workspace, build a separate EDOS
+program and disposable disk. Choose the DOS prompt and run `nvtest`. Expect
+`forcedeth model passed` after two open, transmit, receive and shutdown cycles.
+
+```sh
+d=cmake-build-debug
+clang --target=x86_64-unknown-windows -ffreestanding -fno-stack-protector \
+  -mno-stack-arg-probe -mno-red-zone -U_WIN32 -U_WIN64 -D__wchar_t=__newlib_wchar_t \
+  -D_POSIX_TIMERS=200809L -D_POSIX_MONOTONIC_CLOCK=200809L -Inet/include -Inet/src \
+  -I/usr/local/efi64dos-newlib/x86_64-elf/include -c net/tests/forcedeth_model.c -o "$d/nvtest.obj"
+"$d/tinycc/edos-tcc" "$d/nvtest.obj" -o "$d/NVTEST.EXE"
+python3 qemu/make_boot_disk.py "$d/legacy/fatboot.bin" "$d/BOOTX64.EFI" "$d/KERNEL.EXE" \
+  boot/blcfg.plist "$d/nvtest.img" --efsctl "$d/legacy/efsctl" --app "$d/NVTEST.EXE"
+qemu-system-x86_64 -m 512 -nic none -drive file="$d/nvtest.img",format=raw,if=ide,snapshot=on
+```
+
 ## Source
 
-The Intel and Realtek files in `src/` were adapted from
+The Intel, Realtek and NVIDIA forcedeth files in `src/` were adapted from
 [iPXE](https://github.com/ipxe/ipxe/tree/master/src/drivers/net).
 The supplied snapshot did not identify an upstream revision. Original
 copyright notices are preserved. This port uses GPL version 2 or later.

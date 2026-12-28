@@ -57,4 +57,4 @@ void netdev_rx_err(struct net_device *, struct io_buffer *, int);
 void netdev_tx_complete_next(struct net_device *);
 void netdev_tx_err(struct net_device *, struct io_buffer *, int);
 
-extern struct pci_driver intel_driver, realtek_driver;
+extern struct pci_driver intel_driver, realtek_driver, forcedeth_driver;

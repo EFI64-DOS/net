@@ -128,7 +128,7 @@ static void attach(unsigned bdf, const struct pci_driver *driver, struct pci_dev
 
 unsigned NetInit(void) {
     if (count) return count;
-    const struct pci_driver *drivers[] = { &intel_driver, &realtek_driver };
+    const struct pci_driver *drivers[] = { &intel_driver, &realtek_driver, &forcedeth_driver };
     for (unsigned bdf = 0; bdf < 65536 && count < NET_MAX_DEVICES; bdf++) {
         uint32_t id = PciReadConfig(bdf, 0);
         if ((uint16_t)id == 0xffff) {
