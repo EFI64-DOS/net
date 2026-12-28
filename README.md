@@ -25,7 +25,8 @@ sudo cmake --install cmake-build-debug --component DriverHAL --prefix /usr/local
 
 - `net` opens up to eight supported PCI Ethernet adapters, polls them and
   prints the PCI address, MAC, link, completed TX, queued RX and error counts.
-  Opening an adapter resets it. The shell leaves adapters alone until requested.
+  Boot opens supported adapters for automatic DHCP on net0. After `net off`,
+  opening an adapter again resets it.
 - `net off` closes the adapters, releases buffers and restores PCI command bits.
 - `net test` sends frames between the first two adapters and consumes received
   frames. Run it **only on an isolated test network**. It checks 32 exchanges
