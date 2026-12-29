@@ -17,14 +17,3 @@ changes in patches. It excludes third-party material, including upstream
 code in patches, generated copies, bundled libraries, fonts and artwork.
 Those retain their own notices and terms. The licenses available for a
 combined work depend on its dependencies.
-
-## SDK exception
-
-Original EFI64-DOS SDK contributions in the following paths are licensed
-under the [MIT License](LICENSE.MIT) (SPDX `MIT`).
-
-- `include/efi64dos/`
-
-## Component terms
-
-The iPXE-derived Ethernet drivers retain their upstream notices and GPL-2.0-or-later terms.
