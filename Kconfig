@@ -1,0 +1,5 @@
+config DHCP_ON_BOOT
+    bool "Start automatic network configuration at boot"
+    default y
+    help
+      Disable for an offline console. Manual dhcp remains available.
